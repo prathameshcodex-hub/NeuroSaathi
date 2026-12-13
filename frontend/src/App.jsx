@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Header from "./components/common/Header.jsx";
 import WelcomeScreen from "./pages/Welcome/WelcomeScreen.jsx";
 import HomeScreen from "./pages/PatientDashboard/HomeScreen.jsx";
 import GamesScreenPage from "./pages/CognitiveGames/GamesScreen.jsx";
@@ -9,6 +8,7 @@ import MemoryVaultPage from "./pages/MemoryVault/MemoryVault.jsx";
 import VoiceAssistantPage from "./pages/VoiceAssistant/VoiceAssistant.jsx";
 import ProgressPage from "./pages/Progress/ProgressScreen.jsx";
 import CaregiverDashboardPage from "./pages/CaregiverDashboard/CaregiverDashboard.jsx";
+import ProfilePage from "./pages/Profile/ProfileScreen.jsx";
 
 function App() {
   const [screen, setScreen] = useState("welcome");
@@ -88,8 +88,13 @@ function App() {
   );
 }
   if (screen === "profile") {
-    return <ProfileScreen onBack={goHome} />;
-  }
+  return (
+    <ProfilePage
+      styles={styles}
+      onBack={goHome}
+    />
+  );
+}
 
   return (
   <HomeScreen
@@ -102,70 +107,6 @@ function App() {
     onProfile={() => setScreen("profile")}
   />
 );
-}
-
-/* =========================
-   PROFILE
-========================= */
-
-function ProfileScreen({ onBack }) {
-  return (
-    <div style={styles.page}>
-      <Header
-  styles={styles}
-  onBack={onBack}
-  backLabel="Home"
-/>
-
-      <main style={styles.container}>
-        <div style={styles.pageHeader}>
-          <p style={styles.eyebrow}>PERSONAL SETTINGS</p>
-          <h1 style={styles.pageTitle}>My Profile 👤</h1>
-        </div>
-
-        <div style={styles.profileCard}>
-          <div style={styles.profileAvatar}>R</div>
-
-          <h2 style={styles.profileName}>Ramesh Kumar</h2>
-          <p style={styles.profileAge}>Age: 68</p>
-        </div>
-
-        <div style={styles.settingsList}>
-          <div style={styles.settingRow}>
-            <span>🌐</span>
-            <div>
-              <strong>Preferred Language</strong>
-              <p>English</p>
-            </div>
-          </div>
-
-          <div style={styles.settingRow}>
-            <span>🔔</span>
-            <div>
-              <strong>Daily Reminder</strong>
-              <p>9:00 AM</p>
-            </div>
-          </div>
-
-          <div style={styles.settingRow}>
-            <span>👨‍👩‍👧</span>
-            <div>
-              <strong>Caregiver</strong>
-              <p>Family Member</p>
-            </div>
-          </div>
-
-          <div style={styles.settingRow}>
-            <span>🔒</span>
-            <div>
-              <strong>Privacy</strong>
-              <p>Your data is handled with care.</p>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-  );
 }
 
 /* =========================
