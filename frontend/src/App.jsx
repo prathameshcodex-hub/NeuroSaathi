@@ -6,6 +6,7 @@ import GamesScreenPage from "./pages/CognitiveGames/GamesScreen.jsx";
 import MemoryGamePage from "./pages/MemoryGame/MemoryGame.jsx";
 import SequenceGamePage from "./pages/SequenceGame/SequenceGame.jsx";
 import MemoryVaultPage from "./pages/MemoryVault/MemoryVault.jsx";
+import VoiceAssistantPage from "./pages/VoiceAssistant/VoiceAssistant.jsx";
 
 function App() {
   const [screen, setScreen] = useState("welcome");
@@ -59,8 +60,13 @@ function App() {
 }
 
   if (screen === "voice") {
-    return <VoiceAssistant onBack={goHome} />;
-  }
+  return (
+    <VoiceAssistantPage
+      styles={styles}
+      onBack={goHome}
+    />
+  );
+}
 
   if (screen === "progress") {
     return <ProgressScreen onBack={goHome} />;
@@ -85,69 +91,6 @@ function App() {
     onProfile={() => setScreen("profile")}
   />
 );
-}
-
-/* =========================
-   VOICE ASSISTANT
-========================= */
-
-function VoiceAssistant({ onBack }) {
-  const [listening, setListening] = useState(false);
-  const [message, setMessage] = useState(
-    "Hello! I’m NeuroSaathi. How can I help you today?"
-  );
-
-  const toggleVoice = () => {
-    if (listening) {
-      setListening(false);
-      setMessage("I’m here whenever you need me.");
-    } else {
-      setListening(true);
-      setMessage("Listening... Tell me what you need.");
-    }
-  };
-
-  return (
-    <div style={styles.page}>
-      <Header
-  styles={styles}
-  onBack={onBack}
-  backLabel="Home"
-/>
-
-      <main style={styles.voiceContainer}>
-        <p style={styles.eyebrow}>VOICE-FIRST ASSISTANCE</p>
-        <h1 style={styles.pageTitle}>Voice Saathi 🎙️</h1>
-
-        <p style={styles.subtitle}>
-          Talk naturally. NeuroSaathi is here to listen and assist.
-        </p>
-
-        <div
-          style={{
-            ...styles.voiceOrb,
-            ...(listening ? styles.voiceOrbActive : {}),
-          }}
-        >
-          <span>🎙️</span>
-        </div>
-
-        <div style={styles.voiceMessage}>
-          <p>{message}</p>
-        </div>
-
-        <button style={styles.voiceButton} onClick={toggleVoice}>
-          {listening ? "Stop Listening" : "Tap to Talk"}
-        </button>
-
-        <div style={styles.voiceSuggestions}>
-          <div style={styles.suggestion}>“What is my plan today?”</div>
-          <div style={styles.suggestion}>“Show my memories.”</div>
-          <div style={styles.suggestion}>“Start a game.”</div>
-        </div>
-      </main>
-    </div>
-  );
 }
 
 /* =========================
