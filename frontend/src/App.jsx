@@ -128,7 +128,11 @@ function HomeScreen({
       <header style={styles.header}>
         <Logo />
 
-        <button style={styles.profileButton} onClick={onProfile}>
+        <button
+          style={styles.profileButton}
+          onClick={onProfile}
+          aria-label="Open profile"
+        >
           👤
         </button>
       </header>
@@ -136,40 +140,51 @@ function HomeScreen({
       <main style={styles.container}>
         <div style={styles.greeting}>
           <div>
-            <p style={styles.eyebrow}>GOOD MORNING</p>
-            <h1 style={styles.mainTitle}>Hello, Ramesh 👋</h1>
-            <p style={styles.subtitle}>
-              Let’s give your mind a little exercise today.
-            </p>
-          </div>
+            <p style={styles.eyebrow}>WELCOME TO NEUROSAATHI</p>
 
-          <div style={styles.streakBox}>
-            <span style={styles.streakIcon}>🔥</span>
-            <strong>7</strong>
-            <span>day streak</span>
+            <h1 style={styles.mainTitle}>
+              Your Saathi is here 💙
+            </h1>
+
+            <p style={styles.subtitle}>
+              Take your time. Choose something you would
+              like to explore today.
+            </p>
           </div>
         </div>
 
         <div style={styles.baselineCard}>
           <div style={styles.baselineIcon}>✨</div>
+
           <div style={styles.baselineContent}>
-            <h3 style={styles.cardTitle}>Today’s Cognitive Plan</h3>
+            <h3 style={styles.cardTitle}>
+              A Gentle Place to Begin
+            </h3>
+
             <p style={styles.cardText}>
-              Your activities are personalized based on your recent progress.
+              Explore simple cognitive activities at your
+              own pace. Personalised activity plans are
+              not available yet.
             </p>
           </div>
-          <button style={styles.smallPrimaryButton} onClick={onGames}>
-            Start
+
+          <button
+            style={styles.smallPrimaryButton}
+            onClick={onGames}
+          >
+            Explore
           </button>
         </div>
 
-        <h2 style={styles.sectionTitle}>What would you like to do?</h2>
+        <h2 style={styles.sectionTitle}>
+          What would you like to do?
+        </h2>
 
         <div style={styles.cardGrid}>
           <DashboardCard
             icon="🧩"
             title="Cognitive Games"
-            description="Train memory, attention and thinking."
+            description="Try simple memory and attention activities."
             button="Play Now"
             onClick={onGames}
           />
@@ -177,7 +192,7 @@ function HomeScreen({
           <DashboardCard
             icon="💭"
             title="My Memories"
-            description="Keep important people and memories close."
+            description="Your personal memory space is being prepared."
             button="Open Vault"
             onClick={onVault}
           />
@@ -185,37 +200,48 @@ function HomeScreen({
           <DashboardCard
             icon="🎙️"
             title="Voice Saathi"
-            description="Talk naturally with your AI companion."
-            button="Talk"
+            description="Preview the voice companion interface. Live voice is not connected yet."
+            button="View Preview"
             onClick={onVoice}
           />
 
           <DashboardCard
             icon="📈"
             title="My Progress"
-            description="See your daily cognitive activity."
+            description="Activity history will appear once progress tracking is available."
             button="View Progress"
             onClick={onProgress}
           />
         </div>
 
         <div style={styles.quickRow}>
-          <button style={styles.quickButton} onClick={onCaregiver}>
+          <button
+            style={styles.quickButton}
+            onClick={onCaregiver}
+          >
             👨‍👩‍👧 Caregiver Dashboard
           </button>
 
-          <button style={styles.quickButton} onClick={onProfile}>
+          <button
+            style={styles.quickButton}
+            onClick={onProfile}
+          >
             ⚙️ My Profile
           </button>
         </div>
 
         <div style={styles.safetyCard}>
           <span style={styles.safetyIcon}>🛡️</span>
+
           <div>
-            <strong style={styles.safetyTitle}>Designed with care</strong>
+            <strong style={styles.safetyTitle}>
+              Designed with care
+            </strong>
+
             <p style={styles.safetyText}>
-              NeuroSaathi supports cognitive wellbeing and does not replace
-              professional medical diagnosis.
+              NeuroSaathi is designed to support everyday
+              cognitive wellbeing. It does not replace
+              professional medical advice or care.
             </p>
           </div>
         </div>
@@ -745,24 +771,6 @@ function SequenceGame({ onBack }) {
 ========================= */
 
 function MemoryVault({ onBack }) {
-  const memories = [
-    {
-      icon: "👨‍👩‍👧",
-      title: "My Family",
-      text: "People who are special to me.",
-    },
-    {
-      icon: "🏠",
-      title: "My Home",
-      text: "Important places and moments.",
-    },
-    {
-      icon: "🎂",
-      title: "Special Moments",
-      text: "Birthdays, celebrations and memories.",
-    },
-  ];
-
   return (
     <div style={styles.page}>
       <header style={styles.header}>
@@ -778,42 +786,59 @@ function MemoryVault({ onBack }) {
       <main style={styles.container}>
         <div style={styles.pageHeader}>
           <p style={styles.eyebrow}>PERSONAL MEMORY VAULT</p>
-          <h1 style={styles.pageTitle}>My Memories 💭</h1>
+
+          <h1 style={styles.pageTitle}>
+            My Memories 💭
+          </h1>
+
           <p style={styles.subtitle}>
-            Keep meaningful memories organized in one safe place.
+            A place for the people, places and moments that matter.
           </p>
         </div>
 
         <div style={styles.memoryVaultHero}>
-          <div style={styles.vaultLargeIcon}>💭</div>
+          <div style={styles.vaultLargeIcon}>💙</div>
+
           <div>
-            <h2 style={styles.vaultHeroTitle}>Your memories matter.</h2>
+            <h2 style={styles.vaultHeroTitle}>
+              Your memories matter.
+            </h2>
+
             <p style={styles.vaultHeroText}>
-              NeuroSaathi can help organize important memories for easier
-              access and meaningful conversations.
+              NeuroSaathi is being developed to help organise
+              meaningful memories, familiar people and special
+              moments in one place.
             </p>
           </div>
         </div>
 
-        <div style={styles.vaultGrid}>
-          {memories.map((memory) => (
-            <div key={memory.title} style={styles.vaultCard}>
-              <div style={styles.vaultIcon}>{memory.icon}</div>
-              <h3 style={styles.vaultCardTitle}>{memory.title}</h3>
-              <p style={styles.vaultCardText}>{memory.text}</p>
-              <button style={styles.outlineButton}>View Memories →</button>
-            </div>
-          ))}
-        </div>
+        <div
+          style={styles.chartCard}
+          role="status"
+          aria-live="polite"
+        >
+          <div style={styles.vaultLargeIcon}>📖</div>
 
-        <button style={styles.primaryButton}>
-          + Add New Memory
-        </button>
+          <h2 style={styles.chartTitle}>
+            Your memory space is getting ready
+          </h2>
+
+          <p style={styles.insightText}>
+            Memory storage is not connected yet. You cannot
+            currently add, view or manage personal memories
+            or photographs.
+          </p>
+
+          <p style={styles.insightText}>
+            Once this feature is implemented, you will be
+            able to organise important people, places and
+            special moments here.
+          </p>
+        </div>
       </main>
     </div>
   );
 }
-
 /* =========================
    VOICE ASSISTANT
 ========================= */
@@ -901,55 +926,46 @@ function ProgressScreen({ onBack }) {
       <main style={styles.container}>
         <div style={styles.pageHeader}>
           <p style={styles.eyebrow}>YOUR JOURNEY</p>
-          <h1 style={styles.pageTitle}>My Progress 📈</h1>
+
+          <h1 style={styles.pageTitle}>
+            My Progress 📈
+          </h1>
+
           <p style={styles.subtitle}>
-            Small steps every day make a difference.
+            Every small step matters.
           </p>
         </div>
 
-        <div style={styles.progressSummary}>
-          <div style={styles.progressStat}>
-            <strong>7</strong>
-            <span>Day Streak</span>
-          </div>
-
-          <div style={styles.progressStat}>
-            <strong>24</strong>
-            <span>Activities</span>
-          </div>
-
-          <div style={styles.progressStat}>
-            <strong>86%</strong>
-            <span>Completion</span>
-          </div>
-        </div>
-
         <div style={styles.chartCard}>
-          <h2 style={styles.chartTitle}>Weekly Activity</h2>
+          <div style={styles.insightIcon}>📊</div>
 
-          <div style={styles.chart}>
-            {[45, 70, 55, 82, 65, 90, 76].map((height, index) => (
-              <div key={index} style={styles.chartColumn}>
-                <div
-                  style={{
-                    ...styles.chartBar,
-                    height: `${height}%`,
-                  }}
-                />
-                <span>
-                  {["M", "T", "W", "T", "F", "S", "S"][index]}
-                </span>
-              </div>
-            ))}
-          </div>
+          <h2 style={styles.chartTitle}>
+            Your activity history will appear here
+          </h2>
+
+          <p style={styles.subtitle}>
+            Complete cognitive activities to get started.
+            Your saved activity sessions will help us display
+            your activity history here.
+          </p>
+
+          <p style={styles.insightText}>
+            Progress tracking is not connected yet.
+            No activity statistics are currently available.
+          </p>
         </div>
 
         <div style={styles.insightCard}>
-          <div style={styles.insightIcon}>✨</div>
+          <div style={styles.insightIcon}>💙</div>
+
           <div>
-            <h3 style={styles.insightTitle}>Your weekly insight</h3>
+            <h3 style={styles.insightTitle}>
+              Every day is different
+            </h3>
+
             <p style={styles.insightText}>
-              You are maintaining a regular activity routine. Keep going!
+              Take your time, enjoy activities at your own pace,
+              and ask your caregiver for support whenever needed.
             </p>
           </div>
         </div>
@@ -978,79 +994,53 @@ function CaregiverDashboard({ onBack }) {
       <main style={styles.container}>
         <div style={styles.pageHeader}>
           <p style={styles.eyebrow}>CAREGIVER VIEW</p>
-          <h1 style={styles.pageTitle}>Caregiver Dashboard 👨‍👩‍👧</h1>
+
+          <h1 style={styles.pageTitle}>
+            Caregiver Dashboard 👨‍👩‍👧
+          </h1>
+
           <p style={styles.subtitle}>
-            A simple overview of the person you care for.
+            A supportive space for managing everyday care.
           </p>
         </div>
 
-        <div style={styles.patientCard}>
-          <div style={styles.patientAvatar}>R</div>
+        <div
+          style={styles.chartCard}
+          role="status"
+          aria-live="polite"
+        >
+          <div style={styles.insightIcon}>💙</div>
 
-          <div>
-            <h2 style={styles.patientName}>Ramesh Kumar</h2>
-            <p style={styles.patientInfo}>Patient ID: NS-1024</p>
-            <span style={styles.activeBadge}>● Active today</span>
-          </div>
-        </div>
+          <h2 style={styles.chartTitle}>
+            No patient connected yet
+          </h2>
 
-        <div style={styles.caregiverGrid}>
-          <div style={styles.caregiverStat}>
-            <span>🧩</span>
-            <strong>4</strong>
-            <p>Activities completed</p>
-          </div>
+          <p style={styles.subtitle}>
+            Patient information and activity summaries
+            will appear here after a secure caregiver
+            linking feature is implemented.
+          </p>
 
-          <div style={styles.caregiverStat}>
-            <span>⏱️</span>
-            <strong>18 min</strong>
-            <p>Activity time</p>
-          </div>
-
-          <div style={styles.caregiverStat}>
-            <span>🔥</span>
-            <strong>7 days</strong>
-            <p>Current streak</p>
-          </div>
-
-          <div style={styles.caregiverStat}>
-            <span>💭</span>
-            <strong>12</strong>
-            <p>Memories stored</p>
-          </div>
-        </div>
-
-        <div style={styles.reportCard}>
-          <h2 style={styles.reportTitle}>Recent Activity</h2>
-
-          <div style={styles.activityRow}>
-            <span>🧠 Memory Match</span>
-            <strong>Completed</strong>
-          </div>
-
-          <div style={styles.activityRow}>
-            <span>🔢 Sequence Challenge</span>
-            <strong>Completed</strong>
-          </div>
-
-          <div style={styles.activityRow}>
-            <span>💭 Memory Vault</span>
-            <strong>Updated</strong>
-          </div>
+          <p style={styles.insightText}>
+            NeuroSaathi does not currently have access
+            to any patient records. No patient activity
+            or personal information is being displayed.
+          </p>
         </div>
 
         <div style={styles.caregiverNotice}>
           <span>ℹ️</span>
+
           <p>
-            Insights are intended to support caregivers and should not be
-            interpreted as a medical diagnosis.
+            Future caregiver insights will be intended
+            to support everyday care and should not
+            be interpreted as medical diagnoses.
           </p>
         </div>
       </main>
     </div>
   );
 }
-
 /* =========================
    PROFILE
 ========================= */
@@ -1322,6 +1312,7 @@ const styles = {
     fontSize: "38px",
     margin: "0 0 10px",
     fontWeight: "800",
+    color: "#173b4a",
   },
 
   subtitle: {
@@ -1690,6 +1681,7 @@ const styles = {
   vaultHeroTitle: {
     margin: "0 0 7px",
     fontSize: "22px",
+    color: "#173b4a",
   },
 
   vaultHeroText: {
@@ -1827,6 +1819,7 @@ const styles = {
 
   chartTitle: {
     margin: "0 0 25px",
+    color: "#173b4a",
   },
 
   chart: {
