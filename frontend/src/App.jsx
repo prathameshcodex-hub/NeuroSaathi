@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import Logo from "./components/common/Logo.jsx";
+import DashboardCard from "./components/cards/DashboardCard.jsx";
+
 function App() {
   const [screen, setScreen] = useState("welcome");
 
@@ -53,22 +56,6 @@ function App() {
 }
 
 /* =========================
-   LOGO
-========================= */
-
-function Logo() {
-  return (
-    <div style={styles.logo}>
-      <div style={styles.logoIcon}>🧠</div>
-      <div>
-        <div style={styles.logoText}>NeuroSaathi</div>
-        <div style={styles.logoSubtext}>AI Cognitive Companion</div>
-      </div>
-    </div>
-  );
-}
-
-/* =========================
    WELCOME
 ========================= */
 
@@ -76,7 +63,7 @@ function WelcomeScreen({ onStart }) {
   return (
     <div style={styles.welcomePage}>
       <div style={styles.welcomeCard}>
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={styles.welcomeBrain}>🧠</div>
 
@@ -126,7 +113,7 @@ function HomeScreen({
   return (
     <div style={styles.page}>
       <header style={styles.header}>
-        <Logo />
+        <Logo styles={styles} />
 
         <button
           style={styles.profileButton}
@@ -181,7 +168,7 @@ function HomeScreen({
         </h2>
 
         <div style={styles.cardGrid}>
-          <DashboardCard
+          <DashboardCard styles={styles}
             icon="🧩"
             title="Cognitive Games"
             description="Try simple memory and attention activities."
@@ -189,7 +176,7 @@ function HomeScreen({
             onClick={onGames}
           />
 
-          <DashboardCard
+          <DashboardCard styles={styles}
             icon="💭"
             title="My Memories"
             description="Your personal memory space is being prepared."
@@ -197,7 +184,7 @@ function HomeScreen({
             onClick={onVault}
           />
 
-          <DashboardCard
+          <DashboardCard styles={styles}
             icon="🎙️"
             title="Voice Saathi"
             description="Preview the voice companion interface. Live voice is not connected yet."
@@ -205,7 +192,7 @@ function HomeScreen({
             onClick={onVoice}
           />
 
-          <DashboardCard
+          <DashboardCard styles={styles} styles={styles}
             icon="📈"
             title="My Progress"
             description="Activity history will appear once progress tracking is available."
@@ -251,30 +238,6 @@ function HomeScreen({
 }
 
 /* =========================
-   DASHBOARD CARD
-========================= */
-
-function DashboardCard({
-  icon,
-  title,
-  description,
-  button,
-  onClick,
-}) {
-  return (
-    <div style={styles.dashboardCard}>
-      <div style={styles.dashboardIcon}>{icon}</div>
-      <h3 style={styles.dashboardTitle}>{title}</h3>
-      <p style={styles.dashboardDescription}>{description}</p>
-
-      <button style={styles.cardButton} onClick={onClick}>
-        {button} →
-      </button>
-    </div>
-  );
-}
-
-/* =========================
    GAMES
 ========================= */
 
@@ -286,7 +249,7 @@ function GamesScreen({ onBack, onOpenGame }) {
           ← Back
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
@@ -469,7 +432,7 @@ const restart = () => {
           ← Games
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
@@ -666,7 +629,7 @@ function SequenceGame({ onBack }) {
           ← Games
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
@@ -778,7 +741,7 @@ function MemoryVault({ onBack }) {
           ← Home
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
@@ -866,7 +829,7 @@ function VoiceAssistant({ onBack }) {
           ← Home
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
@@ -918,7 +881,7 @@ function ProgressScreen({ onBack }) {
           ← Home
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
@@ -986,7 +949,7 @@ function CaregiverDashboard({ onBack }) {
           ← Home
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
@@ -1053,7 +1016,7 @@ function ProfileScreen({ onBack }) {
           ← Home
         </button>
 
-        <Logo />
+        <Logo styles={styles} />
 
         <div style={{ width: "70px" }} />
       </header>
