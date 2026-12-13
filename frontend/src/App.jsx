@@ -376,55 +376,67 @@ function MemoryGame({ onBack }) {
   const [completed, setCompleted] = useState(false);
 
   const handleCardClick = (index) => {
-    if (selected.length === 2) return;
-    if (cards[index].flipped || cards[index].matched) return;
+  if (selected.length === 2) return;
+  if (cards[index].flipped || cards[index].matched) return;
 
-    const newCards = [...cards];
-    newCards[index].flipped = true;
+  // Create a new array with a new object for the selected card
+  const updatedCards = cards.map((card, cardIndex) =>
+    cardIndex === index
+      ? { ...card, flipped: true }
+      : card
+  );
 
-    const newSelected = [...selected, index];
+  const updatedSelected = [...selected, index];
 
-    setCards(newCards);
-    setSelected(newSelected);
+  setCards(updatedCards);
+  setSelected(updatedSelected);
 
-    if (newSelected.length === 2) {
-      setMoves((value) => value + 1);
+  if (updatedSelected.length === 2) {
+    setMoves((value) => value + 1);
 
-      const [first, second] = newSelected;
+    const [first, second] = updatedSelected;
 
-      if (newCards[first].symbol === newCards[second].symbol) {
-        newCards[first].matched = true;
-        newCards[second].matched = true;
+    if (updatedCards[first].symbol === updatedCards[second].symbol) {
 
-        setCards(newCards);
-        setSelected([]);
+      // Mark matching cards without modifying existing objects
+      const matchedCards = updatedCards.map((card, cardIndex) =>
+        cardIndex === first || cardIndex === second
+          ? { ...card, matched: true }
+          : card
+      );
 
-        if (newCards.every((card) => card.matched)) {
-          setCompleted(true);
-        }
-      } else {
-        setTimeout(() => {
-          setCards((current) =>
-            current.map((card, cardIndex) =>
-              cardIndex === first || cardIndex === second
-                ? { ...card, flipped: false }
-                : card
-            )
-          );
+      setCards(matchedCards);
+      setSelected([]);
 
-          setSelected([]);
-        }, 700);
+      if (matchedCards.every((card) => card.matched)) {
+        setCompleted(true);
       }
-    }
-  };
 
-  const restart = () => {
+    } else {
+
+      // Flip unmatched cards back after a short delay
+      setTimeout(() => {
+        setCards((current) =>
+          current.map((card, cardIndex) =>
+            cardIndex === first || cardIndex === second
+              ? { ...card, flipped: false }
+              : card
+          )
+        );
+
+        setSelected([]);
+      }, 700);
+    }
+  }
+};
+   
+const restart = () => {
     setCards(createCards());
     setSelected([]);
     setMoves(0);
     setCompleted(false);
-  };
-
+};
+    
   return (
     <div style={styles.page}>
       <header style={styles.header}>
