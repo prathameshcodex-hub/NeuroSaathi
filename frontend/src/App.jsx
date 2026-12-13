@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Header from "./components/common/Header.jsx";
 import WelcomeScreen from "./pages/Welcome/WelcomeScreen.jsx";
 import HomeScreen from "./pages/PatientDashboard/HomeScreen.jsx";
-
+import GamesScreenPage from "./pages/CognitiveGames/GamesScreen.jsx";
 function App() {
   const [screen, setScreen] = useState("welcome");
 
@@ -18,8 +18,14 @@ function App() {
 }
 
   if (screen === "games") {
-    return <GamesScreen onBack={goHome} onOpenGame={(game) => setScreen(game)} />;
-  }
+  return (
+    <GamesScreenPage
+      styles={styles}
+      onBack={goHome}
+      onOpenGame={(game) => setScreen(game)}
+    />
+  );
+}
 
   if (screen === "memory-game") {
     return <MemoryGame onBack={() => setScreen("games")} />;
@@ -60,106 +66,6 @@ function App() {
     onProfile={() => setScreen("profile")}
   />
 );
-}
-
-/* =========================
-   GAMES
-========================= */
-
-function GamesScreen({ onBack, onOpenGame }) {
-  return (
-    <div style={styles.page}>
-      <Header
-  styles={styles}
-  onBack={onBack}
-  backLabel="Back"
-/>
-
-      <main style={styles.container}>
-        <div style={styles.pageHeader}>
-          <p style={styles.eyebrow}>COGNITIVE TRAINING</p>
-          <h1 style={styles.pageTitle}>Choose an Activity 🧩</h1>
-          <p style={styles.subtitle}>
-            Short, simple activities designed to keep your mind active.
-          </p>
-        </div>
-
-        <div style={styles.gameGrid}>
-          <GameCard
-            icon="🧠"
-            title="Memory Match"
-            level="Easy"
-            duration="5 min"
-            description="Find matching pairs and exercise visual memory."
-            onClick={() => onOpenGame("memory-game")}
-          />
-
-          <GameCard
-            icon="🔢"
-            title="Sequence Challenge"
-            level="Easy"
-            duration="3 min"
-            description="Remember the sequence and repeat it correctly."
-            onClick={() => onOpenGame("sequence-game")}
-          />
-
-          <GameCard
-            icon="👨‍👩‍👧"
-            title="People & Names"
-            level="Coming Soon"
-            duration="5 min"
-            description="Practice remembering familiar people and names."
-            disabled
-          />
-
-          <GameCard
-            icon="🎯"
-            title="Attention Focus"
-            level="Coming Soon"
-            duration="4 min"
-            description="Simple activities to practice attention and focus."
-            disabled
-          />
-        </div>
-      </main>
-    </div>
-  );
-}
-
-function GameCard({
-  icon,
-  title,
-  level,
-  duration,
-  description,
-  onClick,
-  disabled,
-}) {
-  return (
-    <div style={styles.gameCard}>
-      <div style={styles.gameIcon}>{icon}</div>
-
-      <div style={styles.gameTopRow}>
-        <span style={styles.levelBadge}>{level}</span>
-        <span style={styles.duration}>⏱ {duration}</span>
-      </div>
-
-      <h3 style={styles.gameTitle}>{title}</h3>
-
-      <p style={styles.gameDescription}>{description}</p>
-
-      <button
-        style={{
-          ...styles.gameButton,
-          ...(disabled ? styles.disabledButton : {}),
-        }}
-        onClick={onClick}
-        disabled={disabled}
-      >
-        {disabled ? "Coming Soon" : "Start Activity →"}
-      </button>
-    </div>
-  );
 }
 
 /* =========================
