@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Logo from "./components/common/Logo.jsx";
 import DashboardCard from "./components/cards/DashboardCard.jsx";
+import Header from "./components/common/Header.jsx";
 
 function App() {
   const [screen, setScreen] = useState("welcome");
@@ -112,17 +113,11 @@ function HomeScreen({
 }) {
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <Logo styles={styles} />
-
-        <button
-          style={styles.profileButton}
-          onClick={onProfile}
-          aria-label="Open profile"
-        >
-          👤
-        </button>
-      </header>
+      <Header
+  styles={styles}
+  variant="home"
+  onProfile={onProfile}
+/>
 
       <main style={styles.container}>
         <div style={styles.greeting}>
@@ -244,15 +239,11 @@ function HomeScreen({
 function GamesScreen({ onBack, onOpenGame }) {
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Back
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Back"
+/>
 
       <main style={styles.container}>
         <div style={styles.pageHeader}>
@@ -427,15 +418,11 @@ const restart = () => {
     
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Games
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Games"
+/>
 
       <main style={styles.gameContainer}>
         <div style={styles.gameHeader}>
@@ -624,15 +611,11 @@ function SequenceGame({ onBack }) {
 
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Games
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Games"
+/>
 
       <main style={styles.gameContainer}>
         <div style={styles.gameHeader}>
@@ -736,15 +719,11 @@ function SequenceGame({ onBack }) {
 function MemoryVault({ onBack }) {
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Home
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Home"
+/>
 
       <main style={styles.container}>
         <div style={styles.pageHeader}>
@@ -824,15 +803,11 @@ function VoiceAssistant({ onBack }) {
 
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Home
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Home"
+/>
 
       <main style={styles.voiceContainer}>
         <p style={styles.eyebrow}>VOICE-FIRST ASSISTANCE</p>
@@ -876,15 +851,11 @@ function VoiceAssistant({ onBack }) {
 function ProgressScreen({ onBack }) {
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Home
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Home"
+/>
 
       <main style={styles.container}>
         <div style={styles.pageHeader}>
@@ -944,15 +915,11 @@ function ProgressScreen({ onBack }) {
 function CaregiverDashboard({ onBack }) {
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Home
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Home"
+/>
 
       <main style={styles.container}>
         <div style={styles.pageHeader}>
@@ -1011,15 +978,11 @@ function CaregiverDashboard({ onBack }) {
 function ProfileScreen({ onBack }) {
   return (
     <div style={styles.page}>
-      <header style={styles.header}>
-        <button style={styles.backButton} onClick={onBack}>
-          ← Home
-        </button>
-
-        <Logo styles={styles} />
-
-        <div style={{ width: "70px" }} />
-      </header>
+      <Header
+  styles={styles}
+  onBack={onBack}
+  backLabel="Home"
+/>
 
       <main style={styles.container}>
         <div style={styles.pageHeader}>
