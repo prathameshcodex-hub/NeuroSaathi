@@ -3,6 +3,8 @@ import Header from "./components/common/Header.jsx";
 import WelcomeScreen from "./pages/Welcome/WelcomeScreen.jsx";
 import HomeScreen from "./pages/PatientDashboard/HomeScreen.jsx";
 import GamesScreenPage from "./pages/CognitiveGames/GamesScreen.jsx";
+import MemoryGamePage from "./pages/MemoryGame/MemoryGame.jsx";
+
 function App() {
   const [screen, setScreen] = useState("welcome");
 
@@ -28,8 +30,13 @@ function App() {
 }
 
   if (screen === "memory-game") {
-    return <MemoryGame onBack={() => setScreen("games")} />;
-  }
+  return (
+    <MemoryGamePage
+      styles={styles}
+      onBack={() => setScreen("games")}
+    />
+  );
+}
 
   if (screen === "sequence-game") {
     return <SequenceGame onBack={() => setScreen("games")} />;
@@ -66,158 +73,6 @@ function App() {
     onProfile={() => setScreen("profile")}
   />
 );
-}
-
-/* =========================
-   MEMORY GAME
-========================= */
-
-function MemoryGame({ onBack }) {
-  const symbols = ["🍎", "🌸", "⭐", "🦋"];
-
-  const createCards = () =>
-    [...symbols, ...symbols]
-      .sort(() => Math.random() - 0.5)
-      .map((symbol, index) => ({
-        id: index,
-        symbol,
-        flipped: false,
-        matched: false,
-      }));
-
-  const [cards, setCards] = useState(createCards);
-  const [selected, setSelected] = useState([]);
-  const [moves, setMoves] = useState(0);
-  const [completed, setCompleted] = useState(false);
-
-  const handleCardClick = (index) => {
-  if (selected.length === 2) return;
-  if (cards[index].flipped || cards[index].matched) return;
-
-  // Create a new array with a new object for the selected card
-  const updatedCards = cards.map((card, cardIndex) =>
-    cardIndex === index
-      ? { ...card, flipped: true }
-      : card
-  );
-
-  const updatedSelected = [...selected, index];
-
-  setCards(updatedCards);
-  setSelected(updatedSelected);
-
-  if (updatedSelected.length === 2) {
-    setMoves((value) => value + 1);
-
-    const [first, second] = updatedSelected;
-
-    if (updatedCards[first].symbol === updatedCards[second].symbol) {
-
-      // Mark matching cards without modifying existing objects
-      const matchedCards = updatedCards.map((card, cardIndex) =>
-        cardIndex === first || cardIndex === second
-          ? { ...card, matched: true }
-          : card
-      );
-
-      setCards(matchedCards);
-      setSelected([]);
-
-      if (matchedCards.every((card) => card.matched)) {
-        setCompleted(true);
-      }
-
-    } else {
-
-      // Flip unmatched cards back after a short delay
-      setTimeout(() => {
-        setCards((current) =>
-          current.map((card, cardIndex) =>
-            cardIndex === first || cardIndex === second
-              ? { ...card, flipped: false }
-              : card
-          )
-        );
-
-        setSelected([]);
-      }, 700);
-    }
-  }
-};
-   
-const restart = () => {
-    setCards(createCards());
-    setSelected([]);
-    setMoves(0);
-    setCompleted(false);
-};
-    
-  return (
-    <div style={styles.page}>
-      <Header
-  styles={styles}
-  onBack={onBack}
-  backLabel="Games"
-/>
-
-      <main style={styles.gameContainer}>
-        <div style={styles.gameHeader}>
-          <p style={styles.eyebrow}>MEMORY TRAINING</p>
-          <h1 style={styles.pageTitle}>Memory Match 🧠</h1>
-          <p style={styles.subtitle}>
-            Find all matching pairs.
-          </p>
-        </div>
-
-        <div style={styles.scoreRow}>
-          <div style={styles.scoreBox}>
-            <span>Moves</span>
-            <strong>{moves}</strong>
-          </div>
-
-          <div style={styles.scoreBox}>
-            <span>Pairs</span>
-            <strong>
-              {cards.filter((card) => card.matched).length / 2}/4
-            </strong>
-          </div>
-        </div>
-
-        {completed && (
-          <div style={styles.successCard}>
-            <div style={styles.successEmoji}>🎉</div>
-            <h2 style={styles.successTitle}>Well Done!</h2>
-            <p style={styles.successText}>
-              You completed the Memory Match activity in {moves} moves.
-            </p>
-
-            <button style={styles.primaryButton} onClick={restart}>
-              Play Again
-            </button>
-          </div>
-        )}
-
-        {!completed && (
-          <div style={styles.memoryGrid}>
-            {cards.map((card, index) => (
-              <button
-                key={card.id}
-                style={{
-                  ...styles.memoryCard,
-                  ...(card.flipped || card.matched
-                    ? styles.memoryCardFlipped
-                    : {}),
-                }}
-                onClick={() => handleCardClick(index)}
-              >
-                {card.flipped || card.matched ? card.symbol : "?"}
-              </button>
-            ))}
-          </div>
-        )}
-      </main>
-    </div>
-  );
 }
 
 /* =========================
