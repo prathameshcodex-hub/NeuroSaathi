@@ -1,4 +1,5 @@
 import Logo from "./Logo.jsx";
+import Button from "./Button.jsx";
 
 export default function Header({
   styles,
@@ -13,25 +14,25 @@ export default function Header({
         <>
           <Logo styles={styles} />
 
-          <button
-            type="button"
-            style={styles.profileButton}
+          <Button
+            styles={styles}
+            variant="profile"
             onClick={onProfile}
-            aria-label="Open profile"
+            ariaLabel="Open profile"
           >
             👤
-          </button>
+          </Button>
         </>
       ) : (
         <>
-          <button
-            type="button"
-            style={styles.backButton}
+          <Button
+            styles={styles}
+            variant="back"
             onClick={onBack}
-            aria-label={`Go back to ${backLabel}`}
+            ariaLabel={`Go back to ${backLabel}`}
           >
             ← {backLabel}
-          </button>
+          </Button>
 
           <Logo styles={styles} />
 

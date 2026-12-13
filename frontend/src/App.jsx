@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import Logo from "./components/common/Logo.jsx";
 import DashboardCard from "./components/cards/DashboardCard.jsx";
 import Header from "./components/common/Header.jsx";
+import WelcomeScreen from "./pages/Welcome/WelcomeScreen.jsx";
 
 function App() {
   const [screen, setScreen] = useState("welcome");
 
   const goHome = () => setScreen("home");
 
-  if (screen === "welcome") {
-    return <WelcomeScreen onStart={goHome} />;
-  }
+ if (screen === "welcome") {
+  return (
+    <WelcomeScreen
+      onStart={goHome}
+      styles={styles}
+    />
+  );
+}
 
   if (screen === "games") {
     return <GamesScreen onBack={goHome} onOpenGame={(game) => setScreen(game)} />;
@@ -53,49 +58,6 @@ function App() {
       onCaregiver={() => setScreen("caregiver")}
       onProfile={() => setScreen("profile")}
     />
-  );
-}
-
-/* =========================
-   WELCOME
-========================= */
-
-function WelcomeScreen({ onStart }) {
-  return (
-    <div style={styles.welcomePage}>
-      <div style={styles.welcomeCard}>
-        <Logo styles={styles} />
-
-        <div style={styles.welcomeBrain}>🧠</div>
-
-        <h1 style={styles.welcomeTitle}>
-          Your Mind.
-          <br />
-          Your Memories.
-          <br />
-          Your Saathi.
-        </h1>
-
-        <p style={styles.welcomeText}>
-          A simple AI-powered cognitive companion designed to support
-          memory, daily activities and meaningful connections.
-        </p>
-
-        <div style={styles.welcomeFeatures}>
-          <div style={styles.featurePill}>🧩 Cognitive Games</div>
-          <div style={styles.featurePill}>💭 Memories</div>
-          <div style={styles.featurePill}>🎙️ Voice Support</div>
-        </div>
-
-        <button style={styles.primaryButton} onClick={onStart}>
-          Get Started →
-        </button>
-
-        <p style={styles.smallNote}>
-          Assist • Personalize • Monitor
-        </p>
-      </div>
-    </div>
   );
 }
 

@@ -1,3 +1,5 @@
+import Button from "../common/Button.jsx";
+
 export default function DashboardCard({
   styles,
   icon,
@@ -16,13 +18,13 @@ export default function DashboardCard({
         {description}
       </p>
 
-      <button
-        style={styles.cardButton}
+      <Button
+        styles={styles}
+        variant="card"
         onClick={onClick}
-        type="button"
       >
         {button} →
-      </button>
+      </Button>
     </div>
   );
 }
