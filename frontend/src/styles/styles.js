@@ -1,0 +1,897 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+const styles = {
+  welcomePage: {
+    minHeight: "100vh",
+    background:
+      "linear-gradient(135deg, #eaf7fb 0%, #f7fbfc 50%, #eef8f5 100%)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "24px",
+    fontFamily:
+      "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    boxSizing: "border-box",
+  },
+
+  welcomeCard: {
+    width: "100%",
+    maxWidth: "650px",
+    background: "rgba(255,255,255,0.96)",
+    borderRadius: "32px",
+    padding: "45px 35px",
+    textAlign: "center",
+    boxShadow: "0 20px 60px rgba(31, 78, 92, 0.12)",
+    boxSizing: "border-box",
+  },
+
+  logo: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "10px",
+  },
+
+  logoIcon: {
+    fontSize: "38px",
+  },
+
+  logoText: {
+    fontSize: "27px",
+    fontWeight: "800",
+    color: "#247ba0",
+    lineHeight: "1",
+  },
+
+  logoSubtext: {
+    fontSize: "11px",
+    color: "#6d8791",
+    marginTop: "5px",
+    letterSpacing: "0.5px",
+  },
+
+  welcomeBrain: {
+    fontSize: "72px",
+    marginTop: "35px",
+  },
+
+  welcomeTitle: {
+    fontSize: "42px",
+    lineHeight: "1.12",
+    color: "#173b4a",
+    margin: "20px 0 15px",
+    fontWeight: "800",
+  },
+
+  welcomeText: {
+    fontSize: "17px",
+    lineHeight: "1.7",
+    color: "#607782",
+    maxWidth: "520px",
+    margin: "0 auto",
+  },
+
+  welcomeFeatures: {
+    display: "flex",
+    justifyContent: "center",
+    flexWrap: "wrap",
+    gap: "10px",
+    margin: "25px 0",
+  },
+
+  featurePill: {
+    background: "#edf8fa",
+    color: "#247ba0",
+    padding: "10px 15px",
+    borderRadius: "50px",
+    fontSize: "14px",
+    fontWeight: "600",
+  },
+
+  primaryButton: {
+    border: "none",
+    background: "#247ba0",
+    color: "white",
+    padding: "15px 28px",
+    borderRadius: "14px",
+    fontSize: "16px",
+    fontWeight: "700",
+    cursor: "pointer",
+    boxShadow: "0 8px 20px rgba(36,123,160,0.2)",
+  },
+
+  smallNote: {
+    color: "#82959d",
+    fontSize: "12px",
+    marginTop: "18px",
+    letterSpacing: "1px",
+  },
+
+  page: {
+    minHeight: "100vh",
+    background: "#f7fbfc",
+    fontFamily:
+      "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    color: "#173b4a",
+  },
+
+  header: {
+    minHeight: "82px",
+    background: "white",
+    borderBottom: "1px solid #e5eef1",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "0 5%",
+    boxSizing: "border-box",
+    position: "sticky",
+    top: 0,
+    zIndex: 10,
+  },
+
+  profileButton: {
+    width: "44px",
+    height: "44px",
+    borderRadius: "50%",
+    border: "1px solid #dbe9ed",
+    background: "#f2f9fa",
+    fontSize: "20px",
+    cursor: "pointer",
+  },
+
+  backButton: {
+    border: "none",
+    background: "transparent",
+    color: "#247ba0",
+    fontWeight: "700",
+    fontSize: "15px",
+    cursor: "pointer",
+    minWidth: "70px",
+    textAlign: "left",
+  },
+
+  container: {
+    width: "90%",
+    maxWidth: "1180px",
+    margin: "0 auto",
+    padding: "42px 0 60px",
+  },
+
+  gameContainer: {
+    width: "90%",
+    maxWidth: "850px",
+    margin: "0 auto",
+    padding: "42px 0 60px",
+    textAlign: "center",
+  },
+
+  voiceContainer: {
+    width: "90%",
+    maxWidth: "700px",
+    margin: "0 auto",
+    padding: "55px 0 60px",
+    textAlign: "center",
+  },
+
+  greeting: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "25px",
+    marginBottom: "30px",
+  },
+
+  eyebrow: {
+    color: "#5c9caf",
+    fontSize: "12px",
+    fontWeight: "800",
+    letterSpacing: "1.5px",
+    margin: "0 0 8px",
+  },
+
+  mainTitle: {
+    fontSize: "35px",
+    margin: "0 0 8px",
+    fontWeight: "800",
+  },
+
+  pageTitle: {
+    fontSize: "38px",
+    margin: "0 0 10px",
+    fontWeight: "800",
+    color: "#173b4a",
+  },
+
+  subtitle: {
+    color: "#6b818a",
+    fontSize: "16px",
+    lineHeight: "1.6",
+    margin: 0,
+  },
+
+  streakBox: {
+    background: "white",
+    borderRadius: "18px",
+    padding: "15px 20px",
+    boxShadow: "0 8px 25px rgba(35,78,90,0.08)",
+    display: "flex",
+    alignItems: "center",
+    gap: "7px",
+    color: "#657d86",
+  },
+
+  streakIcon: {
+    fontSize: "24px",
+  },
+
+  baselineCard: {
+    background: "linear-gradient(135deg, #e7f6f9, #effaf5)",
+    borderRadius: "22px",
+    padding: "22px",
+    display: "flex",
+    alignItems: "center",
+    gap: "18px",
+    marginBottom: "38px",
+    border: "1px solid #d9edf0",
+  },
+
+  baselineIcon: {
+    fontSize: "35px",
+  },
+
+  baselineContent: {
+    flex: 1,
+    textAlign: "left",
+  },
+
+  cardTitle: {
+    margin: "0 0 5px",
+    fontSize: "18px",
+  },
+
+  cardText: {
+    margin: 0,
+    color: "#6a8089",
+    lineHeight: "1.5",
+    fontSize: "14px",
+  },
+
+  smallPrimaryButton: {
+    border: "none",
+    background: "#247ba0",
+    color: "white",
+    borderRadius: "11px",
+    padding: "11px 20px",
+    fontWeight: "700",
+    cursor: "pointer",
+  },
+
+  sectionTitle: {
+    fontSize: "22px",
+    marginBottom: "18px",
+  },
+
+  cardGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "20px",
+  },
+
+  dashboardCard: {
+    background: "white",
+    borderRadius: "22px",
+    padding: "25px",
+    boxShadow: "0 8px 28px rgba(30,70,82,0.07)",
+    border: "1px solid #e6eff2",
+    textAlign: "left",
+  },
+
+  dashboardIcon: {
+    fontSize: "38px",
+    marginBottom: "12px",
+  },
+
+  dashboardTitle: {
+    fontSize: "20px",
+    margin: "0 0 8px",
+  },
+
+  dashboardDescription: {
+    color: "#70858e",
+    lineHeight: "1.5",
+    minHeight: "48px",
+    margin: "0 0 20px",
+  },
+
+  cardButton: {
+    border: "none",
+    background: "#edf7f9",
+    color: "#247ba0",
+    padding: "11px 16px",
+    borderRadius: "10px",
+    fontWeight: "700",
+    cursor: "pointer",
+  },
+
+  quickRow: {
+    display: "flex",
+    gap: "15px",
+    marginTop: "25px",
+    flexWrap: "wrap",
+  },
+
+  quickButton: {
+    background: "white",
+    border: "1px solid #dce9ed",
+    borderRadius: "12px",
+    padding: "13px 18px",
+    color: "#42616d",
+    fontWeight: "600",
+    cursor: "pointer",
+  },
+
+  safetyCard: {
+    display: "flex",
+    gap: "15px",
+    background: "#fffdf5",
+    border: "1px solid #f1ead1",
+    borderRadius: "18px",
+    padding: "18px",
+    marginTop: "28px",
+    alignItems: "flex-start",
+  },
+
+  safetyIcon: {
+    fontSize: "25px",
+  },
+
+  safetyTitle: {
+    fontSize: "14px",
+  },
+
+  safetyText: {
+    color: "#777b72",
+    fontSize: "13px",
+    lineHeight: "1.5",
+    margin: "5px 0 0",
+  },
+
+  pageHeader: {
+    marginBottom: "30px",
+  },
+
+  gameHeader: {
+    marginBottom: "30px",
+  },
+
+  gameGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "20px",
+  },
+
+  gameCard: {
+    background: "white",
+    borderRadius: "22px",
+    padding: "25px",
+    textAlign: "left",
+    border: "1px solid #e4eef1",
+    boxShadow: "0 8px 25px rgba(30,70,82,0.06)",
+  },
+
+  gameIcon: {
+    fontSize: "45px",
+    marginBottom: "18px",
+  },
+
+  gameTopRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "12px",
+  },
+
+  levelBadge: {
+    background: "#eaf7ee",
+    color: "#3f8b5e",
+    padding: "5px 10px",
+    borderRadius: "20px",
+    fontSize: "11px",
+    fontWeight: "800",
+  },
+
+  duration: {
+    color: "#82939a",
+    fontSize: "12px",
+  },
+
+  gameTitle: {
+    fontSize: "21px",
+    margin: "0 0 8px",
+  },
+
+  gameDescription: {
+    color: "#71858e",
+    lineHeight: "1.55",
+    minHeight: "50px",
+  },
+
+  gameButton: {
+    width: "100%",
+    marginTop: "10px",
+    border: "none",
+    background: "#247ba0",
+    color: "white",
+    padding: "13px",
+    borderRadius: "11px",
+    fontWeight: "700",
+    cursor: "pointer",
+  },
+
+  disabledButton: {
+    background: "#e8eef0",
+    color: "#819097",
+    cursor: "not-allowed",
+  },
+
+  scoreRow: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "15px",
+    marginBottom: "30px",
+  },
+
+  scoreBox: {
+    background: "white",
+    borderRadius: "15px",
+    padding: "12px 28px",
+    boxShadow: "0 5px 18px rgba(30,70,82,0.07)",
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+  },
+
+  memoryGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, 1fr)",
+    gap: "15px",
+    maxWidth: "520px",
+    margin: "0 auto",
+  },
+
+  memoryCard: {
+    aspectRatio: "1",
+    border: "none",
+    borderRadius: "18px",
+    background: "#247ba0",
+    color: "white",
+    fontSize: "35px",
+    fontWeight: "700",
+    cursor: "pointer",
+    boxShadow: "0 7px 16px rgba(36,123,160,0.15)",
+  },
+
+  memoryCardFlipped: {
+    background: "white",
+    color: "#173b4a",
+    border: "2px solid #cfe7ec",
+  },
+
+  successCard: {
+    background: "white",
+    borderRadius: "25px",
+    padding: "35px",
+    maxWidth: "500px",
+    margin: "0 auto",
+    boxShadow: "0 10px 30px rgba(30,70,82,0.08)",
+  },
+
+  successEmoji: {
+    fontSize: "55px",
+  },
+
+  successTitle: {
+    fontSize: "28px",
+    margin: "10px 0",
+  },
+
+  successText: {
+    color: "#71858e",
+    lineHeight: "1.6",
+    marginBottom: "25px",
+  },
+
+  sequenceScore: {
+    display: "inline-block",
+    background: "white",
+    padding: "12px 24px",
+    borderRadius: "12px",
+    marginBottom: "25px",
+    boxShadow: "0 5px 18px rgba(30,70,82,0.06)",
+  },
+
+  sequenceDisplay: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "18px",
+    marginBottom: "30px",
+  },
+
+  sequenceCircle: {
+    width: "70px",
+    height: "70px",
+    borderRadius: "50%",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    background: "#f0f7f8",
+    fontSize: "34px",
+    transition: "0.3s",
+  },
+
+  chooseTitle: {
+    marginTop: "35px",
+    marginBottom: "18px",
+  },
+
+  colorGrid: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "15px",
+    flexWrap: "wrap",
+  },
+
+  colorButton: {
+    width: "70px",
+    height: "70px",
+    border: "1px solid #dce9ed",
+    background: "white",
+    borderRadius: "18px",
+    fontSize: "30px",
+    cursor: "pointer",
+  },
+
+  memoryVaultHero: {
+    display: "flex",
+    alignItems: "center",
+    gap: "20px",
+    background: "linear-gradient(135deg, #edf8fa, #f2faf6)",
+    padding: "25px",
+    borderRadius: "22px",
+    marginBottom: "25px",
+  },
+
+  vaultLargeIcon: {
+    fontSize: "50px",
+  },
+
+  vaultHeroTitle: {
+    margin: "0 0 7px",
+    fontSize: "22px",
+    color: "#173b4a",
+  },
+
+  vaultHeroText: {
+    margin: 0,
+    color: "#6e838c",
+    lineHeight: "1.5",
+  },
+
+  vaultGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gap: "18px",
+    marginBottom: "25px",
+  },
+
+  vaultCard: {
+    background: "white",
+    padding: "24px",
+    borderRadius: "20px",
+    border: "1px solid #e3edef",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  vaultIcon: {
+    fontSize: "40px",
+    marginBottom: "12px",
+  },
+
+  vaultCardTitle: {
+    fontSize: "19px",
+    margin: "0 0 8px",
+  },
+
+  vaultCardText: {
+    color: "#72868e",
+    lineHeight: "1.5",
+    minHeight: "45px",
+  },
+
+  outlineButton: {
+    border: "1px solid #247ba0",
+    color: "#247ba0",
+    background: "white",
+    padding: "10px 13px",
+    borderRadius: "10px",
+    fontWeight: "700",
+    cursor: "pointer",
+  },
+
+  voiceOrb: {
+    width: "170px",
+    height: "170px",
+    borderRadius: "50%",
+    background: "#e9f6f9",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    margin: "45px auto 25px",
+    boxShadow: "0 0 0 18px rgba(36,123,160,0.05)",
+    transition: "0.3s",
+  },
+
+  voiceOrbActive: {
+    transform: "scale(1.08)",
+    boxShadow:
+      "0 0 0 25px rgba(36,123,160,0.08), 0 0 0 45px rgba(36,123,160,0.04)",
+  },
+
+  voiceOrbSpan: {
+    fontSize: "60px",
+  },
+
+  voiceMessage: {
+    background: "white",
+    borderRadius: "18px",
+    padding: "18px",
+    color: "#536b75",
+    marginBottom: "22px",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  voiceButton: {
+    border: "none",
+    background: "#247ba0",
+    color: "white",
+    padding: "15px 30px",
+    borderRadius: "50px",
+    fontWeight: "700",
+    fontSize: "16px",
+    cursor: "pointer",
+  },
+
+  voiceSuggestions: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "10px",
+    flexWrap: "wrap",
+    marginTop: "30px",
+  },
+
+  suggestion: {
+    background: "#edf7f9",
+    color: "#4d7886",
+    borderRadius: "50px",
+    padding: "10px 14px",
+    fontSize: "13px",
+  },
+
+  progressSummary: {
+    display: "grid",
+    gridTemplateColumns: "repeat(3, 1fr)",
+    gap: "18px",
+    marginBottom: "22px",
+  },
+
+  progressStat: {
+    background: "white",
+    padding: "25px",
+    borderRadius: "20px",
+    textAlign: "center",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  progressStatStrong: {
+    fontSize: "30px",
+  },
+
+  chartCard: {
+    background: "white",
+    borderRadius: "22px",
+    padding: "28px",
+    marginBottom: "22px",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  chartTitle: {
+    margin: "0 0 25px",
+    color: "#173b4a",
+  },
+
+  chart: {
+    height: "210px",
+    display: "flex",
+    alignItems: "flex-end",
+    justifyContent: "space-around",
+    gap: "15px",
+    borderBottom: "1px solid #dce8eb",
+  },
+
+  chartColumn: {
+    height: "100%",
+    flex: 1,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "flex-end",
+    alignItems: "center",
+    gap: "8px",
+    color: "#82959d",
+    fontSize: "12px",
+  },
+
+  chartBar: {
+    width: "70%",
+    maxWidth: "45px",
+    minHeight: "15px",
+    background: "#72b7c8",
+    borderRadius: "10px 10px 0 0",
+  },
+
+  insightCard: {
+    background: "#f1faf6",
+    border: "1px solid #d8eee4",
+    borderRadius: "20px",
+    padding: "20px",
+    display: "flex",
+    gap: "15px",
+  },
+
+  insightIcon: {
+    fontSize: "30px",
+  },
+
+  insightTitle: {
+    margin: "0 0 5px",
+  },
+
+  insightText: {
+    margin: 0,
+    color: "#668078",
+  },
+
+  patientCard: {
+    background: "white",
+    borderRadius: "22px",
+    padding: "25px",
+    display: "flex",
+    alignItems: "center",
+    gap: "20px",
+    marginBottom: "22px",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  patientAvatar: {
+    width: "70px",
+    height: "70px",
+    borderRadius: "50%",
+    background: "#e8f5f8",
+    color: "#247ba0",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "30px",
+    fontWeight: "800",
+  },
+
+  patientName: {
+    margin: "0 0 5px",
+  },
+
+  patientInfo: {
+    margin: "0 0 8px",
+    color: "#778a92",
+  },
+
+  activeBadge: {
+    color: "#41845b",
+    fontSize: "12px",
+    fontWeight: "700",
+  },
+
+  caregiverGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, 1fr)",
+    gap: "15px",
+    marginBottom: "22px",
+  },
+
+  caregiverStat: {
+    background: "white",
+    borderRadius: "18px",
+    padding: "20px",
+    textAlign: "center",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  reportCard: {
+    background: "white",
+    borderRadius: "22px",
+    padding: "25px",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  reportTitle: {
+    marginTop: 0,
+  },
+
+  activityRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "16px 0",
+    borderBottom: "1px solid #edf1f2",
+    color: "#5e747d",
+  },
+
+  caregiverNotice: {
+    display: "flex",
+    gap: "10px",
+    background: "#fffdf5",
+    border: "1px solid #f0e8cc",
+    borderRadius: "16px",
+    padding: "15px",
+    marginTop: "20px",
+    color: "#77776e",
+    fontSize: "13px",
+  },
+
+  profileCard: {
+    background: "white",
+    borderRadius: "24px",
+    padding: "30px",
+    textAlign: "center",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+    marginBottom: "20px",
+  },
+
+  profileAvatar: {
+    width: "90px",
+    height: "90px",
+    borderRadius: "50%",
+    background: "#e8f5f8",
+    color: "#247ba0",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    margin: "0 auto 15px",
+    fontSize: "38px",
+    fontWeight: "800",
+  },
+
+  profileName: {
+    margin: "0 0 5px",
+  },
+
+  profileAge: {
+    color: "#71858e",
+    margin: 0,
+  },
+
+  settingsList: {
+    background: "white",
+    borderRadius: "22px",
+    overflow: "hidden",
+    boxShadow: "0 6px 20px rgba(30,70,82,0.05)",
+  },
+
+  settingRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: "18px",
+    padding: "20px",
+    borderBottom: "1px solid #edf1f2",
+  },
+};
+
+export default styles;
