@@ -110,41 +110,4 @@ function App() {
 );
 }
 
-
-/* =========================
-   RESPONSIVE STYLES
-========================= */
-
-if (typeof document !== "undefined") {
-  const styleId = "neurosaathi-responsive-styles";
-
-  if (!document.getElementById(styleId)) {
-    const styleElement = document.createElement("style");
-    styleElement.id = styleId;
-
-    styleElement.innerHTML = `
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        background: #f7fbfc;
-      }
-
-      button {
-        font-family: inherit;
-      }
-
-      @media (max-width: 800px) {
-        .dummy {
-          display: none;
-        }
-      }
-    `;
-
-    document.head.appendChild(styleElement);
-  }
-}
-
 export default App;
