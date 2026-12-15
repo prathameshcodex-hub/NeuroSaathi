@@ -1,0 +1,156 @@
+/* ==========================================
+   NEUROSAATHI — DESIGN SYSTEM
+   Brand: A Companion for Every Memory
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+
+  /* ========================================
+     BRAND COLOURS
+  ======================================== */
+
+  --ns-navy-950: #081521;
+  --ns-navy-900: #0E1F2F;
+  --ns-navy-800: #1A3147;
+  --ns-navy-700: #2C4861;
+  --ns-navy-600: #4A657D;
+  --ns-navy-500: #687F94;
+
+  --ns-teal-800: #0A434B;
+  --ns-teal-700: #0F5C66;
+  --ns-teal-600: #167682;
+  --ns-teal-500: #22929F;
+  --ns-teal-100: #E2F2F3;
+  --ns-teal-50: #F1F9F9;
+
+  /* ========================================
+     NEUTRAL COLOURS
+  ======================================== */
+
+  --ns-ivory-50: #FDFBF8;
+  --ns-ivory-100: #FAF7F2;
+  --ns-ivory-200: #F2ECE1;
+  --ns-ivory-300: #E5DDD0;
+
+  /* ========================================
+     SUPPORTING COLOURS
+  ======================================== */
+
+  --ns-sage-50: #F3F7F4;
+  --ns-sage-100: #E7F0EA;
+  --ns-sage-200: #D1E2D7;
+  --ns-sage-700: #2F5B46;
+
+  --ns-coral-50: #FDF2EE;
+  --ns-coral-100: #FAE1D8;
+  --ns-coral-500: #D9735B;
+  --ns-coral-600: #BD5942;
+
+  --ns-lavender-50: #F4F2FA;
+  --ns-lavender-100: #E7E2F6;
+  --ns-lavender-500: #766CB5;
+  --ns-lavender-700: #4E458A;
+
+
+  /* ========================================
+     SEMANTIC DESIGN TOKENS
+  ======================================== */
+
+  --ns-background: var(--ns-ivory-100);
+  --ns-surface: #FFFFFF;
+  --ns-surface-soft: var(--ns-teal-50);
+
+  --ns-text-primary: var(--ns-navy-900);
+  --ns-text-secondary: var(--ns-navy-600);
+  --ns-text-inverse: var(--ns-ivory-50);
+
+  --ns-primary: var(--ns-teal-700);
+  --ns-primary-hover: var(--ns-teal-800);
+  --ns-primary-soft: var(--ns-teal-100);
+
+  --ns-border: var(--ns-ivory-300);
+
+  --ns-success: var(--ns-sage-700);
+  --ns-warning: var(--ns-coral-500);
+  --ns-accent: var(--ns-lavender-500);
+
+
+  /* ========================================
+     TYPOGRAPHY
+  ======================================== */
+
+  --ns-font-display:
+    'Manrope',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+
+  --ns-font-body:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+
+  --ns-text-xs: 0.75rem;
+  --ns-text-sm: 0.875rem;
+  --ns-text-base: 1rem;
+  --ns-text-lg: 1.125rem;
+  --ns-text-xl: 1.25rem;
+  --ns-text-2xl: 1.5rem;
+  --ns-text-3xl: 1.875rem;
+  --ns-text-4xl: 2.25rem;
+
+
+  /* ========================================
+     SPACING
+  ======================================== */
+
+  --ns-space-1: 0.25rem;
+  --ns-space-2: 0.5rem;
+  --ns-space-3: 0.75rem;
+  --ns-space-4: 1rem;
+  --ns-space-5: 1.25rem;
+  --ns-space-6: 1.5rem;
+  --ns-space-8: 2rem;
+  --ns-space-10: 2.5rem;
+  --ns-space-12: 3rem;
+  --ns-space-16: 4rem;
+
+
+  /* ========================================
+     BORDER RADIUS
+  ======================================== */
+
+  --ns-radius-sm: 0.75rem;
+  --ns-radius-md: 1rem;
+  --ns-radius-lg: 1.5rem;
+  --ns-radius-xl: 1.75rem;
+  --ns-radius-2xl: 2rem;
+  --ns-radius-full: 9999px;
+
+
+  /* ========================================
+     SHADOWS
+  ======================================== */
+
+  --ns-shadow-sm:
+    0 2px 8px rgba(14, 31, 47, 0.04);
+
+  --ns-shadow-md:
+    0 8px 24px rgba(14, 31, 47, 0.07);
+
+  --ns-shadow-lg:
+    0 16px 40px rgba(14, 31, 47, 0.10);
+
+
+  /* ========================================
+     TRANSITIONS
+  ======================================== */
+
+  --ns-transition-fast: 160ms ease;
+  --ns-transition-normal: 240ms ease;
+  --ns-transition-slow: 360ms ease;
+
+}
