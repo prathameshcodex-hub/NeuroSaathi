@@ -1,24 +1,52 @@
 @import "./styles/tokens.css";
+@import "tailwindcss";
 
-/* =================================
-   NEUROSAATHI GLOBAL DESIGN SYSTEM
-================================= */
+/* ==========================================
+   NEUROSAATHI — DESIGN SYSTEM
+========================================== */
 
-:root {
-  font-family: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+@theme {
+  --font-display: 'Manrope', sans-serif;
+  --font-sans: 'Inter', sans-serif;
 
-  color: #173b4a;
-  background: #f7fafb;
+  --color-navy-950: #081521;
+  --color-navy-900: #0E1F2F;
+  --color-navy-800: #1A3147;
+  --color-navy-700: #2C4861;
+  --color-navy-600: #4A657D;
+  --color-navy-500: #687F94;
 
-  color-scheme: light;
+  --color-teal-800: #0A434B;
+  --color-teal-700: #0F5C66;
+  --color-teal-600: #167682;
+  --color-teal-500: #22929F;
+  --color-teal-100: #E2F2F3;
+  --color-teal-50: #F1F9F9;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-ivory-50: #FDFBF8;
+  --color-ivory-100: #FAF7F2;
+  --color-ivory-200: #F2ECE1;
+  --color-ivory-300: #E5DDD0;
+
+  --color-sage-50: #F3F7F4;
+  --color-sage-100: #E7F0EA;
+  --color-sage-200: #D1E2D7;
+  --color-sage-700: #2F5B46;
+
+  --color-coral-50: #FDF2EE;
+  --color-coral-100: #FAE1D8;
+  --color-coral-500: #D9735B;
+  --color-coral-600: #BD5942;
+
+  --color-lavender-50: #F4F2FA;
+  --color-lavender-100: #E7E2F6;
+  --color-lavender-500: #766CB5;
+  --color-lavender-700: #4E458A;
 }
 
-/* Global reset */
+/* ==========================================
+   GLOBAL RESET
+========================================== */
 
 *,
 *::before,
@@ -30,6 +58,13 @@ html {
   min-width: 320px;
   min-height: 100%;
   scroll-behavior: smooth;
+
+  font-family: var(--font-sans);
+  color: var(--color-navy-900);
+  background: var(--color-ivory-100);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -37,44 +72,42 @@ body {
   min-width: 320px;
   min-height: 100vh;
 
-  font-family: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.55;
 
-  color: #173b4a;
-  background: #f7fafb;
+  color: var(--color-navy-900);
+  background: var(--color-ivory-100);
 }
-
-/* Main application container */
 
 #root {
   width: 100%;
-  max-width: 1126px;
-  min-height: 100svh;
-
-  margin: 0 auto;
-
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-
-  box-sizing: border-box;
 }
 
-/* Typography */
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
 
 h1,
 h2,
 h3,
-h4 {
-  color: #173b4a;
-  font-family: inherit;
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-navy-900);
 }
 
 p {
   line-height: 1.55;
 }
 
-/* Form controls */
+/* ==========================================
+   FORM ELEMENTS
+========================================== */
 
 button,
 input,
@@ -91,54 +124,110 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Keyboard accessibility */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 3px solid #247ba0;
-  outline-offset: 3px;
-}
-
-/* Images */
-
 img,
 svg {
   max-width: 100%;
 }
 
-/* Tablet */
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
 
-@media (max-width: 768px) {
-  body {
-    font-size: 18px;
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role='button'],
+  [role='tab']
+):focus-visible {
+  outline: 3px solid #0F5C66;
+  outline-offset: 2px;
+}
+
+.high-contrast-focus
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role='button'],
+  [role='tab']
+):focus-visible {
+  outline: 4px solid #0E1F2F;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes gentle-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
   }
 
-  #root {
-    width: 100%;
-    border: none;
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
   }
 }
 
-/* Small mobile devices */
+@keyframes soft-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
 
-@media (max-width: 480px) {
-  body {
-    font-size: 18px;
+  75%, 100% {
+    transform: scale(1.24);
+    opacity: 0;
   }
 }
 
-/* Reduced motion accessibility */
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-gentle-breathe {
+  animation: gentle-breathe 4.2s ease-in-out infinite;
+}
+
+.animate-soft-ring {
+  animation: soft-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
 }
