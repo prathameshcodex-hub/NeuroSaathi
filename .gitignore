@@ -1,0 +1,52 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Credentials and private keys
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+service-account*.json
+*-credentials.json
+
+# Node.js
+node_modules/
+dist/
+build/
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Local databases
+*.sqlite3
+*.db
+
+# Test reports
+playwright-report/
+test-results/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Ignore environments and dependencies in every subdirectory
+**/.venv/
+**/venv/
+**/node_modules/
