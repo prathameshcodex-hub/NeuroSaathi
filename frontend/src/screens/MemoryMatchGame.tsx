@@ -54,7 +54,7 @@ const DIFFICULTY_CONFIG: Record<Difficulty, { pairs: number; label: string; cols
 function buildDeck(pairs: number): CardState[] {
   const chosen = SYMBOLS.slice(0, pairs);
   const doubled = [...chosen, ...chosen].map((sym, idx) => ({
-    uid: `${sym.key}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+    uid: `${sym.key}-${idx}`,
     symbolKey: sym.key,
     matched: false,
   }));
