@@ -50,3 +50,6 @@ Thumbs.db
 **/.venv/
 **/venv/
 **/node_modules/
+
+# Local VS Code settings
+.vscode/settings.json
