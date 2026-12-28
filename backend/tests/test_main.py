@@ -31,3 +31,14 @@ def test_api_documentation_is_available():
 
     assert response.status_code == 200
     assert response.json()["info"]["title"] == "NeuroSaathi API"
+
+
+def test_system_status_endpoint():
+    response = client.get("/api/v1/system/status")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "status": "operational",
+        "service": "NeuroSaathi API",
+        "api_version": "v1",
+    }
